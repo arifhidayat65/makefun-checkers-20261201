@@ -1,6 +1,6 @@
 # Tiny checkers engine (v1)
 
-English draughts (8x8) in one 3,727-byte `main.py` (Python 3.13, stdlib
+English draughts (8x8) in one 3,747-byte `main.py` (Python 3.13, stdlib
 only). `main.py` is a loader: it unpacks an lzma payload and execs it.
 The readable source is kept in the author's workspace, not this repo,
 so the snapshot stays under the 8,192-byte cap.
@@ -33,9 +33,13 @@ so the snapshot stays under the 8,192-byte cap.
 ## Local results (practice trial 0, kit `grade-local`, process driver)
 
 - Starter (random/greedy) floor: 0W 0D 4L, Elo 0 (trial stops early).
-- v1: _to be filled after grading_.
+- v1: 2W 5D 17L, Elo 544 — but 15 of the 17 losses were TIMEOUTS: the
+  trial budget (360 s) ran out in game 10 (mean 643 ms/move on the pod).
+  Against depth-6 house with time it drew 5, won 1, lost 1.
+- v2: clock-safe node budget (~1,100-1,600 nodes/move), TT key now
+  includes the no-capture count, cheaper move ordering. _Grading._
 
 ## Size
 
-`main.py` 3,727 bytes (limit 4,096). Snapshot total: `main.py` +
+`main.py` 3,747 bytes (limit 4,096). Snapshot total: `main.py` +
 `LICENSE` (MIT, 1,104) + this README, under 8,192.

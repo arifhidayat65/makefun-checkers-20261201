@@ -38,11 +38,13 @@ so the snapshot stays under the 8,192-byte cap.
   Against depth-6 house with time it drew 5, won 1, lost 1.
 - v2: 4W 18D 2L, Elo 896. Clock fixed (137 s of 360 s, mean 101 ms/move,
   max 574 ms) but 18 draws — the engine could not convert advantages.
-- v3: fixed a real eval bug (white's positional terms read as zero: the
-  mirror `s^56` flips colour, the colour-preserving mirror is `63-s`),
-  rank-table eval (~35x faster), bitboard capture pre-check (mask-free:
-  wrapped squares are always light), node budget raised to ~1,400-2,200
-  on the unused clock headroom. _Grading._
+- v3: 7 practice trials, mean 8W 10D 6L, Elo 978 (44W 77D 48L over
+  168 games; ~140 s thinking per trial of the 360 s budget, no
+  timeouts). Fixed a real eval bug (white's positional terms read as
+  zero: the mirror `s^56` flips colour, the colour-preserving mirror
+  is `63-s`), rank-table eval (~35x faster), bitboard capture
+  pre-check (mask-free: wrapped squares are always light), node
+  budget ~1,400-2,200.
 
 ## Size
 

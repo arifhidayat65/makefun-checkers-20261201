@@ -1,6 +1,6 @@
 # Tiny checkers engine (v1)
 
-English draughts (8x8) in one 3,747-byte `main.py` (Python 3.13, stdlib
+English draughts (8x8) in one 3,967-byte `main.py` (Python 3.13, stdlib
 only). `main.py` is a loader: it unpacks an lzma payload and execs it.
 The readable source is kept in the author's workspace, not this repo,
 so the snapshot stays under the 8,192-byte cap.
@@ -36,10 +36,15 @@ so the snapshot stays under the 8,192-byte cap.
 - v1: 2W 5D 17L, Elo 544 — but 15 of the 17 losses were TIMEOUTS: the
   trial budget (360 s) ran out in game 10 (mean 643 ms/move on the pod).
   Against depth-6 house with time it drew 5, won 1, lost 1.
-- v2: clock-safe node budget (~1,100-1,600 nodes/move), TT key now
-  includes the no-capture count, cheaper move ordering. _Grading._
+- v2: 4W 18D 2L, Elo 896. Clock fixed (137 s of 360 s, mean 101 ms/move,
+  max 574 ms) but 18 draws — the engine could not convert advantages.
+- v3: fixed a real eval bug (white's positional terms read as zero: the
+  mirror `s^56` flips colour, the colour-preserving mirror is `63-s`),
+  rank-table eval (~35x faster), bitboard capture pre-check (mask-free:
+  wrapped squares are always light), node budget raised to ~1,400-2,200
+  on the unused clock headroom. _Grading._
 
 ## Size
 
-`main.py` 3,747 bytes (limit 4,096). Snapshot total: `main.py` +
+`main.py` 3,967 bytes (limit 4,096). Snapshot total: `main.py` +
 `LICENSE` (MIT, 1,104) + this README, under 8,192.

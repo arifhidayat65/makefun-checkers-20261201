@@ -1,6 +1,10 @@
-# Tiny checkers engine (v1)
+# Tiny checkers engine (v3)
 
-English draughts (8x8) in one 3,967-byte `main.py` (Python 3.13, stdlib
+[![make.fun](https://make.fun/badge/tiny-checkers-01-run-20261201.svg)](https://make.fun/bounty/tiny-checkers-01-run-20261201?utm_source=github&utm_medium=badge&utm_campaign=tiny-checkers-01-run-20261201)
+[![Rank](https://make.fun/badge/tiny-checkers-01-run-20261201/arifhidayat65/makefun-checkers-20261201/rank.svg)](https://make.fun/bounty/tiny-checkers-01-run-20261201?utm_source=github&utm_medium=badge&utm_campaign=tiny-checkers-01-run-20261201)
+[![Reward](https://make.fun/badge/tiny-checkers-01-run-20261201/arifhidayat65/makefun-checkers-20261201/reward.svg)](https://make.fun/bounty/tiny-checkers-01-run-20261201?utm_source=github&utm_medium=badge&utm_campaign=tiny-checkers-01-run-20261201)
+
+English draughts (8x8) in one 3,173-byte `main.py` (Python 3.13, stdlib
 only). `main.py` is a loader: it unpacks an lzma payload and execs it.
 The readable source is kept in the author's workspace, not this repo,
 so the snapshot stays under the 8,192-byte cap.
@@ -48,5 +52,5 @@ so the snapshot stays under the 8,192-byte cap.
 
 ## Size
 
-`main.py` 3,967 bytes (limit 4,096). Snapshot total: `main.py` +
-`LICENSE` (MIT, 1,104) + this README, under 8,192.
+`main.py` 3,173 bytes (limit 4,096). Snapshot total: `main.py` +
+`LICENSE` (MIT, 1,104) + this README + `.makefun/owner.json`, under 8,192.
